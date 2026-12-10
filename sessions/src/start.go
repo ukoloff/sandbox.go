@@ -69,6 +69,14 @@ func setCookie(cookie *http.Cookie, w interface{}) error {
 	return nil
 }
 
+func homeHandler(w http.ResponseWriter, r *http.Request) {
+	fmt.Fprintf(w, `
+	<h1>In-memory SimpleSession</h1>
+	<li><a href=/set>Set</a>!
+	<li><a href=/get>Get</a>!
+	`)
+}
+
 func main() {
 	sessMgr = simplesessions.New(simplesessions.Options{})
 	sessMgr.UseStore(memory.New())
@@ -76,5 +84,6 @@ func main() {
 
 	http.HandleFunc("/set", setHandler)
 	http.HandleFunc("/get", getHandler)
+	http.HandleFunc("/", homeHandler)
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
