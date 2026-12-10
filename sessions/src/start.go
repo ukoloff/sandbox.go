@@ -78,7 +78,12 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-	sessMgr = simplesessions.New(simplesessions.Options{})
+	sessMgr = simplesessions.New(simplesessions.Options{
+		EnableAutoCreate: true,
+		Cookie: simplesessions.CookieOptions{
+			Name: "ss-mem",
+		},
+	})
 	sessMgr.UseStore(memory.New())
 	sessMgr.SetCookieHooks(getCookie, setCookie)
 
