@@ -1,0 +1,2 @@
+# sandbox.go
+Golang playground
