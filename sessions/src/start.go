@@ -1,20 +1,16 @@
 package main
 
 import (
-	"fmt"
+	"io/fs"
 	"log"
 	"net/http"
+
+	"sesss/embed"
 )
 
 func main() {
 	http.HandleFunc("/inmem", inmemHandler)
-	http.HandleFunc("/", homeHandler)
+	root, _ := fs.Sub(embed.Static, "static")
+	http.Handle("/", http.FileServer(http.FS(root)))
 	log.Fatal(http.ListenAndServe(":8080", nil))
-}
-
-func homeHandler(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintf(w, `
-	<h1>Sessions Playground</h1>
-	<li>In-memory SimpleSession: <a href=/inmem?set>Set</a>, <a href=/inmem?get>Get</a>...
-	`)
 }
