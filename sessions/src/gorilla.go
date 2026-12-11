@@ -18,6 +18,10 @@ func gorillaHandler(w http.ResponseWriter, r *http.Request) {
 		testValue = "World"
 	)
 
+	store.Options.HttpOnly = true
+	// store.Options.Secure = false
+	store.Options.MaxAge = 0
+
 	session, err := store.Get(r, "gorilla-auth")
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
