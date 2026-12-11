@@ -10,11 +10,6 @@ import (
 
 var sessMgr *simplesessions.Manager
 
-const (
-	testKey   = "abc123"
-	testValue = "Preved, Medved!"
-)
-
 func initInmem() {
 	if sessMgr != nil {
 		return
@@ -30,6 +25,11 @@ func initInmem() {
 }
 
 func inmemHandler(w http.ResponseWriter, r *http.Request) {
+	const (
+		testKey   = "abc123"
+		testValue = "Preved, Medved!"
+	)
+
 	initInmem()
 
 	sess, err := sessMgr.Acquire(r.Context(), r, w)
@@ -44,7 +44,7 @@ func inmemHandler(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, err.Error(), 500)
 			return
 		}
-		fmt.Fprintf(w, "Got: %v = %v [%v]", testKey, testValue, val == testValue)
+		fmt.Fprintf(w, "Got: %v = %v [%v]", testKey, val, val == testValue)
 	} else { // ?set
 		err = sess.Set(testKey, testValue)
 		if err != nil {
