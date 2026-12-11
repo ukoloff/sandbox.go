@@ -11,6 +11,7 @@ import (
 func main() {
 	http.HandleFunc("/inmem", inmemHandler)
 	http.HandleFunc("/gorilla", gorillaHandler)
+	http.HandleFunc("/file", fileHandler)
 
 	root, _ := fs.Sub(embed.Static, "static")
 	http.Handle("/", http.FileServer(http.FS(root)))
