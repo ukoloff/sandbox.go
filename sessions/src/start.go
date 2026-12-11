@@ -9,48 +9,35 @@ import (
 	"github.com/zerodha/simplesessions/v3"
 )
 
-var (
-	sessMgr   *simplesessions.Manager
+var sessMgr *simplesessions.Manager
+
+const (
 	testKey   = "abc123"
-	testValue = 123456
+	testValue = "Preved, Medved!"
 )
 
-func setHandler(w http.ResponseWriter, r *http.Request) {
-	sess, err := sessMgr.Acquire(nil, r, w)
-
-	// Create new session if it doesn't exist.
-	if err == simplesessions.ErrInvalidSession {
-		sess, err = sessMgr.NewSession(r, w)
-	}
-
-	if err != nil {
-		http.Error(w, err.Error(), 500)
-		return
-	}
-
-	err = sess.Set(testKey, testValue)
-	if err != nil {
-		http.Error(w, err.Error(), 500)
-		return
-	}
-
-	fmt.Fprintf(w, "success")
-}
-
-func getHandler(w http.ResponseWriter, r *http.Request) {
+func inmemHandler(w http.ResponseWriter, r *http.Request) {
 	sess, err := sessMgr.Acquire(nil, r, w)
 	if err != nil {
 		http.Error(w, err.Error(), 500)
 		return
 	}
 
-	val, err := sess.Int(sess.Get(testKey))
-	if err != nil {
-		http.Error(w, err.Error(), 500)
-		return
+	if r.URL.Query().Has("get") { // ?get
+		val, err := sess.String(sess.Get(testKey))
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		fmt.Fprintf(w, "Got: %v = %v [%v]", testKey, testValue, val == testValue)
+	} else { // ?set
+		err = sess.Set(testKey, testValue)
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		fmt.Fprintf(w, "Success: %v := %v", testKey, testValue)
 	}
-
-	fmt.Fprintf(w, "success: %v", val == testValue)
 }
 
 func getCookie(name string, r interface{}) (*http.Cookie, error) {
@@ -71,9 +58,8 @@ func setCookie(cookie *http.Cookie, w interface{}) error {
 
 func homeHandler(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(w, `
-	<h1>In-memory SimpleSession</h1>
-	<li><a href=/set>Set</a>!
-	<li><a href=/get>Get</a>!
+	<h1>Sessions Playground</h1>
+	<li>In-memory SimpleSession: <a href=/inmem?set>Set</a>, <a href=/inmem?get>Get</a>...
 	`)
 }
 
@@ -87,8 +73,7 @@ func main() {
 	sessMgr.UseStore(memory.New())
 	sessMgr.SetCookieHooks(getCookie, setCookie)
 
-	http.HandleFunc("/set", setHandler)
-	http.HandleFunc("/get", getHandler)
+	http.HandleFunc("/inmem", inmemHandler)
 	http.HandleFunc("/", homeHandler)
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
