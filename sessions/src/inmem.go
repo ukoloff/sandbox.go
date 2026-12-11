@@ -33,7 +33,7 @@ func initInmem() {
 func inmemHandler(w http.ResponseWriter, r *http.Request) {
 	initInmem()
 
-	sess, err := sessMgr.Acquire(nil, r, w)
+	sess, err := sessMgr.Acquire(r.Context(), r, w)
 	if err != nil {
 		http.Error(w, err.Error(), 500)
 		return
