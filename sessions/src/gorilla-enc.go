@@ -15,8 +15,8 @@ var encStore = sessions.NewCookieStore(
 
 func encHandler(w http.ResponseWriter, r *http.Request) {
 	const (
-		testKey   = "Hello"
-		testValue = "World"
+		testKey   = "Tweedledum"
+		testValue = "Tweedledee"
 	)
 
 	store.Options.HttpOnly = true

@@ -14,8 +14,8 @@ var fileStore = sessions.NewFilesystemStore("",
 
 func fileHandler(w http.ResponseWriter, r *http.Request) {
 	const (
-		testKey   = "Hello"
-		testValue = "World"
+		testKey   = "Тарапунька"
+		testValue = "Штепсель"
 	)
 
 	store.Options.HttpOnly = true
