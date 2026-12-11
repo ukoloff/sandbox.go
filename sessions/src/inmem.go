@@ -57,12 +57,7 @@ func inmemHandler(w http.ResponseWriter, r *http.Request) {
 
 func getCookie(name string, r interface{}) (*http.Cookie, error) {
 	rd := r.(*http.Request)
-	cookie, err := rd.Cookie(name)
-	if err != nil {
-		return nil, err
-	}
-
-	return cookie, nil
+	return rd.Cookie(name)
 }
 
 func setCookie(cookie *http.Cookie, w interface{}) error {
