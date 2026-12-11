@@ -27,7 +27,6 @@ func initInmem() {
 	})
 	sessMgr.UseStore(memory.New())
 	sessMgr.SetCookieHooks(getCookie, setCookie)
-
 }
 
 func inmemHandler(w http.ResponseWriter, r *http.Request) {
@@ -70,11 +69,4 @@ func setCookie(cookie *http.Cookie, w interface{}) error {
 	wr := w.(http.ResponseWriter)
 	http.SetCookie(wr, cookie)
 	return nil
-}
-
-func homeHandler(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintf(w, `
-	<h1>Sessions Playground</h1>
-	<li>In-memory SimpleSession: <a href=/inmem?set>Set</a>, <a href=/inmem?get>Get</a>...
-	`)
 }
