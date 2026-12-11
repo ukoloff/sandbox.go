@@ -12,6 +12,7 @@ func main() {
 	http.HandleFunc("/inmem", inmemHandler)
 	http.HandleFunc("/gorilla", gorillaHandler)
 	http.HandleFunc("/file", fileHandler)
+	http.HandleFunc("/enc", encHandler)
 
 	root, _ := fs.Sub(embed.Static, "static")
 	http.Handle("/", http.FileServer(http.FS(root)))
