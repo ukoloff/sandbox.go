@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"os"
+	"path"
 
 	"github.com/alexedwards/scs/sqlite3store"
 	"github.com/alexedwards/scs/v2"
@@ -22,7 +24,7 @@ func sqlInit() {
 		return
 	}
 
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := sql.Open("sqlite", path.Join(sqliteFolder(), "sqlite3.db"))
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -53,4 +55,10 @@ func sqlHandle(w http.ResponseWriter, r *http.Request) {
 func sqlHandler() http.Handler {
 	sqlInit()
 	return sqlManager.LoadAndSave(http.HandlerFunc(sqlHandle))
+}
+
+func sqliteFolder() string {
+	dir := path.Join(os.TempDir(), "session.scs")
+	os.MkdirAll(dir, os.ModePerm)
+	return dir
 }
