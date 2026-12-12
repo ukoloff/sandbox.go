@@ -1,12 +1,14 @@
 package main
 
 import (
+	"embed"
 	"io/fs"
 	"log"
 	"net/http"
-
-	"sesss/embed"
 )
+
+//go:embed static/*
+var static embed.FS
 
 func main() {
 	http.HandleFunc("/inmem", inmemHandler)
@@ -16,7 +18,7 @@ func main() {
 	http.Handle("/scs", scsHandler())
 	http.Handle("/sql", sqlHandler())
 
-	root, _ := fs.Sub(embed.Static, "static")
+	root, _ := fs.Sub(static, "static")
 	http.Handle("/", http.FileServer(http.FS(root)))
 
 	log.Fatal(http.ListenAndServe(":8080", nil))
