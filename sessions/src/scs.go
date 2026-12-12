@@ -16,6 +16,7 @@ func scsInit() {
 	scsManager = scs.New()
 	scsManager.Cookie.Name = "scs-inmem"
 	scsManager.Cookie.HttpOnly = true
+	scsManager.Cookie.Persist = false
 }
 
 func scsHandle(w http.ResponseWriter, r *http.Request) {

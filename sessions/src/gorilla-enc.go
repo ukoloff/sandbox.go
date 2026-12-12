@@ -19,9 +19,9 @@ func encHandler(w http.ResponseWriter, r *http.Request) {
 		testValue = "Tweedledee"
 	)
 
-	store.Options.HttpOnly = true
-	// store.Options.Secure = false
-	store.Options.MaxAge = 0
+	encStore.Options.HttpOnly = true
+	// encStore.Options.Secure = false
+	encStore.Options.MaxAge = 0
 
 	session, err := encStore.Get(r, "gorilla-enc")
 	if err != nil {

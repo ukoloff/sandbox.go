@@ -18,8 +18,8 @@ func fileHandler(w http.ResponseWriter, r *http.Request) {
 		testValue = "Штепсель"
 	)
 
-	store.Options.HttpOnly = true
-	store.Options.MaxAge = 0
+	fileStore.Options.HttpOnly = true
+	fileStore.Options.MaxAge = 0
 
 	session, err := fileStore.Get(r, "gorilla-file")
 	if err != nil {

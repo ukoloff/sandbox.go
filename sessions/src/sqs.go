@@ -33,6 +33,7 @@ func sqlInit() {
 
 	sqlManager.Cookie.Name = "scs-sqlite"
 	sqlManager.Cookie.HttpOnly = true
+	sqlManager.Cookie.Persist = false
 }
 
 func sqlHandle(w http.ResponseWriter, r *http.Request) {
