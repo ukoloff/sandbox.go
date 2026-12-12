@@ -31,14 +31,14 @@ func sqlInit() {
 	sqlManager = scs.New()
 	sqlManager.Store = sqlite3store.New(db)
 
-	scsManager.Cookie.Name = "scs-sqlite"
-	scsManager.Cookie.HttpOnly = true
+	sqlManager.Cookie.Name = "scs-sqlite"
+	sqlManager.Cookie.HttpOnly = true
 }
 
 func sqlHandle(w http.ResponseWriter, r *http.Request) {
 	const (
-		testKey   = "Сиськи"
-		testValue = "Масисиськи"
+		testKey   = "Чук"
+		testValue = "Гек"
 	)
 	if r.URL.Query().Has("get") { // ?get
 		val := sqlManager.GetString(r.Context(), testKey)
