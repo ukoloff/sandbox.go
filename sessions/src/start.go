@@ -14,6 +14,7 @@ func main() {
 	http.HandleFunc("/file", fileHandler)
 	http.HandleFunc("/enc", encHandler)
 	http.Handle("/scs", scsHandler())
+	http.Handle("/sql", sqlHandler())
 
 	root, _ := fs.Sub(embed.Static, "static")
 	http.Handle("/", http.FileServer(http.FS(root)))
