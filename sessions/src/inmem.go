@@ -1,0 +1,67 @@
+package main
+
+import (
+	"fmt"
+	"net/http"
+
+	"github.com/zerodha/simplesessions/stores/memory/v3"
+	"github.com/zerodha/simplesessions/v3"
+)
+
+var sessMgr *simplesessions.Manager
+
+func initInmem() {
+	if sessMgr != nil {
+		return
+	}
+	sessMgr = simplesessions.New(simplesessions.Options{
+		EnableAutoCreate: true,
+		Cookie: simplesessions.CookieOptions{
+			Name: "ss-mem",
+		},
+	})
+	sessMgr.UseStore(memory.New())
+	sessMgr.SetCookieHooks(getCookie, setCookie)
+}
+
+func inmemHandler(w http.ResponseWriter, r *http.Request) {
+	const (
+		testKey   = "abc123"
+		testValue = "Preved, Medved!"
+	)
+
+	initInmem()
+
+	sess, err := sessMgr.Acquire(r.Context(), r, w)
+	if err != nil {
+		http.Error(w, err.Error(), 500)
+		return
+	}
+
+	if r.URL.Query().Has("get") { // ?get
+		val, err := sess.String(sess.Get(testKey))
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		fmt.Fprintf(w, "Got: %v = %v [%v]", testKey, val, val == testValue)
+	} else { // ?set
+		err = sess.Set(testKey, testValue)
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		fmt.Fprintf(w, "Success: %v := %v", testKey, testValue)
+	}
+}
+
+func getCookie(name string, r interface{}) (*http.Cookie, error) {
+	rd := r.(*http.Request)
+	return rd.Cookie(name)
+}
+
+func setCookie(cookie *http.Cookie, w interface{}) error {
+	wr := w.(http.ResponseWriter)
+	http.SetCookie(wr, cookie)
+	return nil
+}
